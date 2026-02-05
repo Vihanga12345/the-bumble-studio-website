@@ -124,12 +124,12 @@ const HowItsMade = () => {
           )}
 
           {milestones.length > 0 && (
-            <div className="space-y-8">
-              <div className="text-center mb-8">
+            <div className="space-y-4">
+              <div className="text-center mb-6">
                 <h2 className="text-2xl font-playfair font-semibold text-foreground mb-2">
                   Your Crafting Journey
                 </h2>
-                <p className="text-muted-foreground">
+                <p className="text-muted-foreground text-sm">
                   Follow each step of your custom leather goods creation
                 </p>
               </div>
@@ -137,77 +137,83 @@ const HowItsMade = () => {
               {milestones.map((milestone) => (
                 <div
                   key={milestone.id}
-                  className={`border rounded-xl p-6 transition-all ${
+                  className={`border rounded-lg p-4 transition-all ${
                     milestone.is_completed
-                      ? 'bg-gradient-to-r from-gold/5 to-transparent border-gold/30 shadow-md'
-                      : 'bg-background border-border'
+                      ? 'bg-amber-50 border-amber-600'
+                      : 'bg-white border-border'
                   }`}
                 >
-                  <div className="flex items-center gap-4 mb-6">
+                  {/* Compact horizontal layout */}
+                  <div className="flex items-center gap-3">
+                    {/* Status indicator */}
                     <div
-                      className={`flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center ${
+                      className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${
                         milestone.is_completed
-                          ? 'bg-gold text-white'
-                          : 'bg-muted text-muted-foreground'
+                          ? 'bg-amber-500 text-white'
+                          : 'bg-gray-200 text-gray-700'
                       }`}
                     >
                       {milestone.is_completed ? (
-                        <Check className="h-6 w-6" />
+                        <Check className="h-5 w-5 font-bold" />
                       ) : (
-                        <span className="text-lg font-semibold">{milestone.milestone_order}</span>
+                        <span className="text-base font-bold">{milestone.milestone_order}</span>
                       )}
                     </div>
-                    <div className="flex-1">
-                      <h3 className="text-xl font-playfair font-semibold text-foreground">
+
+                    {/* Milestone name */}
+                    <div className="min-w-[160px]">
+                      <h3 className={`text-base font-playfair font-bold ${
+                        milestone.is_completed ? 'text-amber-900' : 'text-foreground'
+                      }`}>
                         {milestone.milestone_name}
                       </h3>
                       {milestone.is_completed && milestone.completed_at && (
-                        <p className="text-sm text-muted-foreground">
-                          Completed on {new Date(milestone.completed_at).toLocaleDateString()}
+                        <p className="text-xs text-amber-700 font-medium">
+                          ✓ {new Date(milestone.completed_at).toLocaleDateString()}
                         </p>
                       )}
                       {!milestone.is_completed && (
-                        <p className="text-sm text-muted-foreground">In progress...</p>
+                        <p className="text-xs text-muted-foreground">In progress...</p>
                       )}
                     </div>
-                  </div>
 
-                  {milestone.images.length > 0 ? (
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                      {milestone.images.map((image) => (
-                        <Dialog key={image.id}>
-                          <DialogTrigger asChild>
-                            <button
-                              className="relative group overflow-hidden rounded-lg border border-stitching/30 shadow-leather hover:shadow-xl transition-all cursor-pointer"
-                              onClick={() => setSelectedImage(image.image_url)}
-                            >
+                    {/* Images in horizontal row */}
+                    {milestone.images.length > 0 ? (
+                      <div className="flex gap-2 flex-1 overflow-x-auto pb-1">
+                        {milestone.images.map((image) => (
+                          <Dialog key={image.id}>
+                            <DialogTrigger asChild>
+                              <button
+                                className="relative group overflow-hidden rounded-lg border-2 border-stitching shadow-leather hover:shadow-gold-glow hover:border-gold transition-all cursor-pointer flex-shrink-0"
+                                onClick={() => setSelectedImage(image.image_url)}
+                              >
+                                <img
+                                  src={image.image_url}
+                                  alt={`${milestone.milestone_name} - Image ${image.image_order + 1}`}
+                                  className="w-20 h-20 object-cover group-hover:scale-110 transition-transform duration-300"
+                                  loading="lazy"
+                                />
+                                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                                  <ImageIcon className="h-6 w-6 text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-lg" />
+                                </div>
+                              </button>
+                            </DialogTrigger>
+                            <DialogContent className="max-w-4xl w-full p-0">
                               <img
                                 src={image.image_url}
-                                alt={`${milestone.milestone_name} - Image ${image.image_order + 1}`}
-                                className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                                loading="lazy"
+                                alt={`${milestone.milestone_name} - Full size`}
+                                className="w-full h-auto"
                               />
-                              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-                                <ImageIcon className="h-8 w-8 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
-                              </div>
-                            </button>
-                          </DialogTrigger>
-                          <DialogContent className="max-w-4xl w-full p-0">
-                            <img
-                              src={image.image_url}
-                              alt={`${milestone.milestone_name} - Full size`}
-                              className="w-full h-auto"
-                            />
-                          </DialogContent>
-                        </Dialog>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="text-center py-8 text-muted-foreground">
-                      <ImageIcon className="h-12 w-12 mx-auto mb-2 opacity-30" />
-                      <p className="text-sm">No images uploaded for this milestone yet</p>
-                    </div>
-                  )}
+                            </DialogContent>
+                          </Dialog>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="flex-1 text-center py-2">
+                        <p className="text-sm text-muted-foreground">No images uploaded yet</p>
+                      </div>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
