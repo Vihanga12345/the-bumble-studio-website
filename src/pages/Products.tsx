@@ -66,25 +66,25 @@ const Products = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       
-      <div className="pt-32 pb-20">
-        <div className="container mx-auto px-6">
-          <div className="mb-12">
-            <h1 className="font-playfair font-bold text-5xl text-foreground mb-4">
+      <div className="pt-20 sm:pt-24 md:pt-32 pb-12 sm:pb-16 md:pb-20">
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="mb-8 sm:mb-10 md:mb-12">
+            <h1 className="font-playfair font-bold text-3xl sm:text-4xl md:text-5xl text-foreground mb-3 sm:mb-4">
               All Products
             </h1>
-            <p className="text-muted-foreground text-lg max-w-3xl">
+            <p className="text-muted-foreground text-sm sm:text-base md:text-lg max-w-3xl">
               Browse our complete collection of handcrafted leather goods. Each piece is made from premium full-grain Italian leather, hand-stitched by skilled artisans, and built to develop a beautiful patina over time.
             </p>
           </div>
 
-          <div className="flex justify-between items-center mb-8">
-            <p className="text-muted-foreground">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6 sm:mb-8">
+            <p className="text-muted-foreground text-sm sm:text-base">
               {loading ? "Loading..." : `Showing ${filteredProducts.length} products`}
             </p>
             
-            <div className="flex gap-4">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
               <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className="w-[180px] bg-card border-stitching">
+                <SelectTrigger className="w-full sm:w-[180px] bg-card border-stitching">
                   <SelectValue placeholder="Sort by" />
                 </SelectTrigger>
                 <SelectContent className="bg-popover border-stitching">
@@ -95,7 +95,7 @@ const Products = () => {
               </Select>
 
               <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                <SelectTrigger className="w-[180px] bg-card border-stitching">
+                <SelectTrigger className="w-full sm:w-[180px] bg-card border-stitching">
                   <SelectValue placeholder="Category" />
                 </SelectTrigger>
                 <SelectContent className="bg-popover border-stitching">
@@ -112,14 +112,14 @@ const Products = () => {
 
           {loading ? (
             <div className="text-center py-20">
-              <p className="text-muted-foreground text-lg">Loading products...</p>
+              <p className="text-muted-foreground text-sm sm:text-base md:text-lg">Loading products...</p>
             </div>
           ) : filteredProducts.length === 0 ? (
             <div className="text-center py-20">
-              <p className="text-muted-foreground text-lg">No products found. Products created in the admin panel will appear here.</p>
+              <p className="text-muted-foreground text-sm sm:text-base md:text-lg px-4">No products found. Products created in the admin panel will appear here.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
               {filteredProducts.map((product) => (
                 <ProductCard key={product.id} {...product} />
               ))}

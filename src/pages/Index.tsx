@@ -35,7 +35,7 @@ const Index = () => {
       <Navbar />
       
       {/* Hero Section */}
-      <section className="relative h-[90vh] flex items-center justify-center overflow-hidden mt-16">
+      <section className="relative h-[60vh] sm:h-[70vh] md:h-[90vh] flex items-center justify-center overflow-hidden mt-14 sm:mt-16">
         <div className="absolute inset-0">
           <img
             src={heroImage}
@@ -45,18 +45,18 @@ const Index = () => {
           <div className="absolute inset-0 bg-gradient-hero" />
         </div>
         
-        <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-          <h1 className="font-playfair font-bold text-5xl md:text-7xl text-foreground mb-6 tracking-tight">
+        <div className="relative z-10 text-center px-4 sm:px-6 max-w-4xl mx-auto">
+          <h1 className="font-playfair font-bold text-3xl sm:text-4xl md:text-5xl lg:text-7xl text-foreground mb-4 sm:mb-6 tracking-tight">
             Crafted to Last a{" "}
             <span className="text-gold">Lifetime</span>
           </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground mb-8 font-light">
+          <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground mb-6 sm:mb-8 font-light">
             Premium handcrafted leather goods built with traditional techniques and sustainable practices
           </p>
           <Link to="/products">
             <Button
               size="lg"
-              className="bg-gradient-gold text-accent-foreground hover:shadow-gold-glow font-playfair text-lg px-8 py-6 rounded shadow-emboss transition-all duration-300"
+              className="bg-gradient-gold text-accent-foreground hover:shadow-gold-glow font-playfair text-base sm:text-lg px-6 py-4 sm:px-8 sm:py-6 rounded shadow-emboss transition-all duration-300"
             >
               Shop Now
             </Button>
@@ -65,26 +65,26 @@ const Index = () => {
       </section>
 
       {/* Featured Products */}
-      <section className="container mx-auto px-6 py-20">
-        <div className="text-center mb-12">
-          <h2 className="font-playfair font-bold text-4xl text-foreground mb-4">
+      <section className="container mx-auto px-4 sm:px-6 py-12 sm:py-16 md:py-20">
+        <div className="text-center mb-8 sm:mb-12">
+          <h2 className="font-playfair font-bold text-2xl sm:text-3xl md:text-4xl text-foreground mb-3 sm:mb-4">
             Featured Collection
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <p className="text-muted-foreground text-sm sm:text-base md:text-lg max-w-2xl mx-auto px-4">
             Discover our most popular handcrafted pieces, each made with full-grain Italian leather and finished with hand-stitched detailing
           </p>
         </div>
 
         {loading ? (
           <div className="text-center py-10">
-            <p className="text-muted-foreground">Loading featured products...</p>
+            <p className="text-muted-foreground text-sm sm:text-base">Loading featured products...</p>
           </div>
         ) : featuredProducts.length === 0 ? (
           <div className="text-center py-10">
-            <p className="text-muted-foreground">No products available yet. Products created in the admin panel will appear here.</p>
+            <p className="text-muted-foreground text-sm sm:text-base px-4">No products available yet. Products created in the admin panel will appear here.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
             {featuredProducts.map((product) => (
               <ProductCard key={product.id} {...product} />
             ))}
@@ -93,13 +93,13 @@ const Index = () => {
       </section>
 
       {/* Brand Story */}
-      <section className="bg-gradient-leather py-20">
-        <div className="container mx-auto px-6">
+      <section className="bg-gradient-leather py-12 sm:py-16 md:py-20">
+        <div className="container mx-auto px-4 sm:px-6">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="font-playfair font-bold text-4xl text-foreground mb-6">
+            <h2 className="font-playfair font-bold text-2xl sm:text-3xl md:text-4xl text-foreground mb-4 sm:mb-6">
               Our Craft, Your Story
             </h2>
-            <p className="text-muted-foreground text-lg leading-relaxed mb-8">
+            <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed mb-6 sm:mb-8 px-4">
               For over three decades, we've been perfecting the art of leather craftsmanship. 
               Each piece is carefully constructed by skilled artisans using time-honored techniques 
               and the finest full-grain leather from sustainable sources. We believe in creating products 
@@ -110,7 +110,7 @@ const Index = () => {
               <Button
                 variant="outline"
                 size="lg"
-                className="border-gold text-gold hover:bg-gold hover:text-accent-foreground font-playfair px-8"
+                className="border-gold text-gold hover:bg-gold hover:text-accent-foreground font-playfair px-6 sm:px-8 text-sm sm:text-base"
               >
                 Learn More About Us
               </Button>

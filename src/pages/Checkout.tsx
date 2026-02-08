@@ -123,26 +123,26 @@ const Checkout = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
-        <div className="pt-32 pb-20">
-          <div className="container mx-auto px-6">
+        <div className="pt-20 sm:pt-24 md:pt-32 pb-12 sm:pb-16 md:pb-20">
+          <div className="container mx-auto px-4 sm:px-6">
             <div className="max-w-2xl mx-auto text-center">
-              <div className="w-24 h-24 rounded-full bg-gradient-gold mx-auto mb-8 flex items-center justify-center shadow-gold-glow">
-                <Check size={48} className="text-accent-foreground" />
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-gold mx-auto mb-6 sm:mb-8 flex items-center justify-center shadow-gold-glow">
+                <Check size={40} className="sm:w-12 sm:h-12 text-accent-foreground" />
               </div>
-              <h1 className="font-playfair font-bold text-4xl text-foreground mb-4">
+              <h1 className="font-playfair font-bold text-2xl sm:text-3xl md:text-4xl text-foreground mb-3 sm:mb-4">
                 Thank You for Your Order!
               </h1>
               {orderNumber && (
-                <p className="text-gold text-xl mb-4 font-semibold">
+                <p className="text-gold text-lg sm:text-xl mb-3 sm:mb-4 font-semibold">
                   Order Number: {orderNumber}
                 </p>
               )}
-              <p className="text-muted-foreground text-lg mb-8">
+              <p className="text-muted-foreground text-sm sm:text-base md:text-lg mb-6 sm:mb-8">
                 Your order has been confirmed. We'll send you tracking information once your items ship.
               </p>
               <Button
                 onClick={() => (window.location.href = "/")}
-                className="bg-gradient-gold text-accent-foreground hover:shadow-gold-glow font-playfair text-lg px-8"
+                className="bg-gradient-gold text-accent-foreground hover:shadow-gold-glow font-playfair text-base sm:text-lg px-6 sm:px-8"
               >
                 Continue Shopping
               </Button>
@@ -158,19 +158,19 @@ const Checkout = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <div className="pt-32 pb-20">
-        <div className="container mx-auto px-6">
-          <h1 className="font-playfair font-bold text-4xl text-foreground mb-8 text-center">
+      <div className="pt-20 sm:pt-24 md:pt-32 pb-12 sm:pb-16 md:pb-20">
+        <div className="container mx-auto px-4 sm:px-6">
+          <h1 className="font-playfair font-bold text-2xl sm:text-3xl md:text-4xl text-foreground mb-6 sm:mb-8 text-center">
             Checkout
           </h1>
 
           {/* Progress Steps */}
-          <div className="max-w-3xl mx-auto mb-12">
+          <div className="max-w-3xl mx-auto mb-8 sm:mb-12">
             <div className="flex items-center justify-center">
               {[1, 2].map((s) => (
                 <div key={s} className="flex items-center">
                   <div
-                    className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold ${
+                    className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-semibold text-sm sm:text-base ${
                       step >= s
                         ? "bg-gradient-gold text-accent-foreground shadow-emboss"
                         : "bg-card text-muted-foreground border border-stitching"
@@ -180,7 +180,7 @@ const Checkout = () => {
                   </div>
                   {s < 2 && (
                     <div
-                      className={`h-0.5 w-48 mx-2 ${
+                      className={`h-0.5 w-24 sm:w-32 md:w-48 mx-2 ${
                         step > s ? "bg-gold" : "bg-border"
                       }`}
                     />
@@ -188,22 +188,22 @@ const Checkout = () => {
                 </div>
               ))}
             </div>
-            <div className="flex justify-center gap-48 mt-2">
-              <span className="text-sm text-muted-foreground">Shipping</span>
-              <span className="text-sm text-muted-foreground">Review</span>
+            <div className="flex justify-center gap-16 sm:gap-32 md:gap-48 mt-2">
+              <span className="text-xs sm:text-sm text-muted-foreground">Shipping</span>
+              <span className="text-xs sm:text-sm text-muted-foreground">Review</span>
             </div>
           </div>
 
           <form onSubmit={handleSubmit} className="max-w-3xl mx-auto">
-            <div className="bg-card rounded-lg p-8 border border-stitching/30 mb-6">
+            <div className="bg-card rounded-lg p-4 sm:p-6 md:p-8 border border-stitching/30 mb-4 sm:mb-6">
               {step === 1 && (
-                <div className="space-y-6">
-                  <h2 className="font-playfair font-semibold text-2xl text-foreground mb-6">
+                <div className="space-y-4 sm:space-y-6">
+                  <h2 className="font-playfair font-semibold text-xl sm:text-2xl text-foreground mb-4 sm:mb-6">
                     Shipping Information
                   </h2>
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                     <div>
-                      <Label htmlFor="firstName" className="text-foreground mb-2 block">
+                      <Label htmlFor="firstName" className="text-foreground mb-2 block text-sm sm:text-base">
                         First Name
                       </Label>
                       <Input
@@ -215,7 +215,7 @@ const Checkout = () => {
                       />
                     </div>
                     <div>
-                      <Label htmlFor="lastName" className="text-foreground mb-2 block">
+                      <Label htmlFor="lastName" className="text-foreground mb-2 block text-sm sm:text-base">
                         Last Name
                       </Label>
                       <Input
@@ -227,9 +227,9 @@ const Checkout = () => {
                       />
                     </div>
                   </div>
-                  <div className="grid md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                     <div>
-                      <Label htmlFor="email" className="text-foreground mb-2 block">
+                      <Label htmlFor="email" className="text-foreground mb-2 block text-sm sm:text-base">
                         Email
                       </Label>
                       <Input
@@ -242,7 +242,7 @@ const Checkout = () => {
                       />
                     </div>
                     <div>
-                      <Label htmlFor="phone" className="text-foreground mb-2 block">
+                      <Label htmlFor="phone" className="text-foreground mb-2 block text-sm sm:text-base">
                         Phone
                       </Label>
                       <Input
@@ -256,7 +256,7 @@ const Checkout = () => {
                     </div>
                   </div>
                   <div>
-                    <Label htmlFor="address" className="text-foreground mb-2 block">
+                    <Label htmlFor="address" className="text-foreground mb-2 block text-sm sm:text-base">
                       Address
                     </Label>
                     <Input
@@ -267,9 +267,9 @@ const Checkout = () => {
                       required
                     />
                   </div>
-                  <div className="grid md:grid-cols-3 gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
                     <div>
-                      <Label htmlFor="city" className="text-foreground mb-2 block">
+                      <Label htmlFor="city" className="text-foreground mb-2 block text-sm sm:text-base">
                         City
                       </Label>
                       <Input
@@ -281,7 +281,7 @@ const Checkout = () => {
                       />
                     </div>
                     <div>
-                      <Label htmlFor="state" className="text-foreground mb-2 block">
+                      <Label htmlFor="state" className="text-foreground mb-2 block text-sm sm:text-base">
                         State
                       </Label>
                       <Input
@@ -293,7 +293,7 @@ const Checkout = () => {
                       />
                     </div>
                     <div>
-                      <Label htmlFor="zip" className="text-foreground mb-2 block">
+                      <Label htmlFor="zip" className="text-foreground mb-2 block text-sm sm:text-base">
                         ZIP Code
                       </Label>
                       <Input
@@ -309,35 +309,35 @@ const Checkout = () => {
               )}
 
               {step === 2 && (
-                <div className="space-y-6">
-                  <h2 className="font-playfair font-semibold text-2xl text-foreground mb-6">
+                <div className="space-y-4 sm:space-y-6">
+                  <h2 className="font-playfair font-semibold text-xl sm:text-2xl text-foreground mb-4 sm:mb-6">
                     Order Summary
                   </h2>
-                  <div className="bg-leather-dark/50 rounded-lg p-6 space-y-4">
+                  <div className="bg-leather-dark/50 rounded-lg p-4 sm:p-6 space-y-4">
                     {items.map((item) => (
                       <div key={item.id} className="flex flex-col gap-2 text-foreground">
-                        <div className="flex items-center justify-between">
-                          <span>{item.name} x {item.quantity}</span>
-                          <span>Rs {(item.price * item.quantity).toFixed(2)}</span>
+                        <div className="flex items-center justify-between text-sm sm:text-base">
+                          <span className="flex-1 pr-2">{item.name} x {item.quantity}</span>
+                          <span className="whitespace-nowrap">Rs {(item.price * item.quantity).toFixed(2)}</span>
                         </div>
-                        <div className="flex items-center gap-3">
-                          <span className="text-sm text-muted-foreground">Unit Price</span>
+                        <div className="flex items-center gap-2 sm:gap-3">
+                          <span className="text-xs sm:text-sm text-muted-foreground">Unit Price</span>
                           <Input
                             type="number"
                             min="0"
                             step="0.01"
                             value={item.price}
                             onChange={(e) => updatePrice(item.id, parseFloat(e.target.value) || 0)}
-                            className="w-28 h-8"
+                            className="w-20 sm:w-28 h-8 text-sm"
                           />
                         </div>
                       </div>
                     ))}
-                    <div className="flex justify-between text-muted-foreground">
+                    <div className="flex justify-between text-muted-foreground text-sm sm:text-base">
                       <span>Shipping</span>
                       <span>Rs {items.length > 0 ? '8.00' : '0.00'}</span>
                     </div>
-                    <div className="border-t border-stitching/30 pt-4 flex justify-between font-semibold text-foreground text-lg">
+                    <div className="border-t border-stitching/30 pt-4 flex justify-between font-semibold text-foreground text-base sm:text-lg">
                       <span>Total</span>
                       <span className="text-gold">Rs {items.length > 0 ? (totalPrice + 8).toFixed(2) : '0.00'}</span>
                     </div>
@@ -346,13 +346,13 @@ const Checkout = () => {
               )}
             </div>
 
-            <div className="flex justify-between">
+            <div className="flex flex-col sm:flex-row justify-between gap-3 sm:gap-0">
               {step > 1 && (
                 <Button
                   type="button"
                   variant="outline"
                   onClick={() => setStep(step - 1)}
-                  className="border-gold text-gold hover:bg-gold hover:text-accent-foreground"
+                  className="border-gold text-gold hover:bg-gold hover:text-accent-foreground w-full sm:w-auto"
                 >
                   Back
                 </Button>
@@ -360,7 +360,7 @@ const Checkout = () => {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="ml-auto bg-gradient-gold text-accent-foreground hover:shadow-gold-glow font-playfair text-lg px-8"
+                className="sm:ml-auto bg-gradient-gold text-accent-foreground hover:shadow-gold-glow font-playfair text-base sm:text-lg px-6 sm:px-8 w-full sm:w-auto"
               >
                 {isSubmitting ? "Processing..." : step === 2 ? "Confirm Order" : "Continue"}
               </Button>

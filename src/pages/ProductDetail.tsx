@@ -95,9 +95,9 @@ const ProductDetail = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
-        <div className="pt-32 pb-20 flex items-center justify-center">
+        <div className="pt-20 sm:pt-24 md:pt-32 pb-12 sm:pb-16 md:pb-20 flex items-center justify-center">
           <div className="text-center">
-            <p className="text-muted-foreground text-lg">Loading product...</p>
+            <p className="text-muted-foreground text-sm sm:text-base md:text-lg">Loading product...</p>
           </div>
         </div>
         <Footer />
@@ -109,9 +109,9 @@ const ProductDetail = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
-        <div className="pt-32 pb-20 flex items-center justify-center">
-          <div className="text-center">
-            <h2 className="text-2xl font-bold text-foreground mb-4">Product Not Found</h2>
+        <div className="pt-20 sm:pt-24 md:pt-32 pb-12 sm:pb-16 md:pb-20 flex items-center justify-center">
+          <div className="text-center px-4">
+            <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-4">Product Not Found</h2>
             <Link to="/products">
               <Button className="bg-gradient-gold">Browse Products</Button>
             </Link>
@@ -126,11 +126,11 @@ const ProductDetail = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <div className="pt-32 pb-20">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
+      <div className="pt-20 sm:pt-24 md:pt-32 pb-12 sm:pb-16 md:pb-20">
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-12 mb-12 sm:mb-16 md:mb-20">
             {/* Product Images with Gallery */}
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               {/* Main Image */}
             <div className="relative">
               <div className="aspect-square rounded-lg overflow-hidden bg-leather-dark shadow-leather">
@@ -146,15 +146,15 @@ const ProductDetail = () => {
                   <>
                     <button
                       onClick={previousImage}
-                      className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-card/80 backdrop-blur-sm flex items-center justify-center text-foreground hover:text-gold transition-colors shadow-emboss"
+                      className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-card/80 backdrop-blur-sm flex items-center justify-center text-foreground hover:text-gold transition-colors shadow-emboss"
                     >
-                      <ChevronLeft size={20} />
+                      <ChevronLeft size={18} className="sm:w-5 sm:h-5" />
                 </button>
                     <button
                       onClick={nextImage}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-card/80 backdrop-blur-sm flex items-center justify-center text-foreground hover:text-gold transition-colors shadow-emboss"
+                      className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-card/80 backdrop-blur-sm flex items-center justify-center text-foreground hover:text-gold transition-colors shadow-emboss"
                     >
-                      <ChevronRight size={20} />
+                      <ChevronRight size={18} className="sm:w-5 sm:h-5" />
                 </button>
                   </>
                 )}
@@ -162,7 +162,7 @@ const ProductDetail = () => {
 
               {/* Thumbnail Gallery */}
               {allImages.length > 1 && (
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
                   {allImages.map((image, index) => (
                     <button
                       key={index}
@@ -186,17 +186,17 @@ const ProductDetail = () => {
 
             {/* Product Details */}
             <div className="flex flex-col justify-center">
-              <p className="text-sm text-muted-foreground uppercase tracking-wider mb-2">
+              <p className="text-xs sm:text-sm text-muted-foreground uppercase tracking-wider mb-2">
                 {product.category}
               </p>
-              <h1 className="font-playfair font-bold text-4xl text-foreground mb-4">
+              <h1 className="font-playfair font-bold text-2xl sm:text-3xl md:text-4xl text-foreground mb-3 sm:mb-4">
                 {product.name}
               </h1>
               
               {/* Variant Selection - Only show if product has variants */}
               {product.variants && product.variants.length > 0 && (
-                <div className="mb-6">
-                  <p className="text-sm text-muted-foreground uppercase tracking-wider mb-2">
+                <div className="mb-4 sm:mb-6">
+                  <p className="text-xs sm:text-sm text-muted-foreground uppercase tracking-wider mb-2">
                     Select Option
                   </p>
                   <Select value={selectedVariantId} onValueChange={setSelectedVariantId}>
@@ -215,43 +215,43 @@ const ProductDetail = () => {
               )}
 
               {/* Price Display */}
-              <div className="mb-6">
+              <div className="mb-4 sm:mb-6">
                 {product.isOnSale && product.originalPrice && !selectedVariant ? (
-                  <div className="flex items-center gap-3">
-                    <p className="text-3xl text-gold font-semibold">
+                  <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+                    <p className="text-2xl sm:text-3xl text-gold font-semibold">
                       Rs {product.salePrice || product.price}
                     </p>
-                    <p className="text-xl text-muted-foreground line-through">
+                    <p className="text-lg sm:text-xl text-muted-foreground line-through">
                       Rs {product.originalPrice}
                     </p>
-                    <span className="px-3 py-1 bg-gold/20 text-gold text-sm font-semibold rounded">
+                    <span className="px-2 sm:px-3 py-1 bg-gold/20 text-gold text-xs sm:text-sm font-semibold rounded">
                       SALE
                     </span>
                   </div>
                 ) : (
-                  <p className="text-3xl text-gold font-semibold">
+                  <p className="text-2xl sm:text-3xl text-gold font-semibold">
                     Rs {selectedVariant ? selectedVariant.price : product.price}
                   </p>
                 )}
               </div>
 
               {/* Description */}
-              <div className="bg-card/50 rounded p-6 mb-8 border border-stitching/30">
-                <p className="text-muted-foreground leading-relaxed">
+              <div className="bg-card/50 rounded p-4 sm:p-5 md:p-6 mb-6 sm:mb-8 border border-stitching/30">
+                <p className="text-muted-foreground leading-relaxed text-sm sm:text-base">
                   {product.description || 'No description available.'}
                 </p>
               </div>
 
               {/* Features/Specifications */}
               {product.specifications && product.specifications.length > 0 && (
-              <div className="mb-8">
-                <h3 className="font-playfair font-semibold text-lg text-foreground mb-4">
+              <div className="mb-6 sm:mb-8">
+                <h3 className="font-playfair font-semibold text-base sm:text-lg text-foreground mb-3 sm:mb-4">
                   Features
                 </h3>
                 <ul className="space-y-2">
                     {product.specifications.map((feature, index) => (
-                    <li key={index} className="flex items-center gap-3 text-muted-foreground">
-                      <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+                    <li key={index} className="flex items-center gap-3 text-muted-foreground text-sm sm:text-base">
+                      <span className="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0" />
                       {feature}
                     </li>
                   ))}
@@ -261,18 +261,18 @@ const ProductDetail = () => {
 
               {/* Product Meta */}
               {(product.weight || product.sku) && (
-                <div className="mb-8 p-4 bg-card/30 rounded border border-stitching/20">
-                  <div className="grid grid-cols-2 gap-4 text-sm">
+                <div className="mb-6 sm:mb-8 p-3 sm:p-4 bg-card/30 rounded border border-stitching/20">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4 text-xs sm:text-sm">
                     {product.sku && (
                       <div>
                         <span className="text-muted-foreground">SKU:</span>
-                        <span className="ml-2 text-foreground font-medium">{product.sku}</span>
+                        <span className="ml-2 text-foreground font-medium block sm:inline">{product.sku}</span>
                       </div>
                     )}
                     {product.weight && (
                       <div>
                         <span className="text-muted-foreground">Weight:</span>
-                        <span className="ml-2 text-foreground font-medium">{product.weight} kg</span>
+                        <span className="ml-2 text-foreground font-medium block sm:inline">{product.weight} kg</span>
                       </div>
                     )}
                   </div>
@@ -280,7 +280,7 @@ const ProductDetail = () => {
               )}
 
               {/* Action Buttons */}
-              <div className="flex gap-4">
+              <div className="flex gap-3 sm:gap-4">
                 <Button
                   size="lg"
                   onClick={() => {
@@ -298,9 +298,9 @@ const ProductDetail = () => {
                     });
                     toast.success(`${product.name}${variantLabel} added to cart!`);
                   }}
-                  className="w-full bg-gradient-gold text-accent-foreground hover:shadow-gold-glow font-playfair text-lg py-6"
+                  className="w-full bg-gradient-gold text-accent-foreground hover:shadow-gold-glow font-playfair text-base sm:text-lg py-5 sm:py-6"
                 >
-                  <ShoppingCart className="mr-2" size={20} />
+                  <ShoppingCart className="mr-2" size={18} />
                   Add to Cart
                 </Button>
               </div>
@@ -310,10 +310,10 @@ const ProductDetail = () => {
           {/* Related Products */}
           {relatedProducts.length > 0 && (
           <div>
-            <h2 className="font-playfair font-bold text-3xl text-foreground mb-8">
+            <h2 className="font-playfair font-bold text-2xl sm:text-3xl text-foreground mb-6 sm:mb-8">
               You May Also Like
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
                 {relatedProducts.map((relatedProduct) => (
                   <ProductCard key={relatedProduct.id} {...relatedProduct} />
               ))}

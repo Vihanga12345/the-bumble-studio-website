@@ -26,17 +26,17 @@ const ProductCard = ({ id, name, price, image, category }: ProductCardProps) => 
         
         <div className="absolute inset-0 bg-gradient-to-t from-leather-dark/95 via-leather-dark/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         
-        <div className="p-6 relative">
+        <div className="p-4 sm:p-5 md:p-6 relative">
           {category && (
-            <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">
+            <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1 sm:mb-2">
               {category}
             </p>
           )}
-          <h3 className="font-playfair font-semibold text-lg text-foreground mb-2 group-hover:text-gold transition-colors">
+          <h3 className="font-playfair font-semibold text-base sm:text-lg text-foreground mb-2 group-hover:text-gold transition-colors line-clamp-1">
             {name}
           </h3>
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-gold font-semibold text-xl">Rs {price}</span>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <span className="text-gold font-semibold text-lg sm:text-xl">Rs {price}</span>
             <div className="flex gap-2">
               <Button
                 variant="outline"
@@ -45,14 +45,14 @@ const ProductCard = ({ id, name, price, image, category }: ProductCardProps) => 
                   e.preventDefault();
                   addToCart({ id, productId: id, variantId: null, name, price, image });
                 }}
-                className="border-gold text-gold hover:bg-gold hover:text-accent-foreground transition-all duration-300"
+                className="flex-1 sm:flex-none border-gold text-gold hover:bg-gold hover:text-accent-foreground transition-all duration-300 text-xs sm:text-sm min-h-[36px]"
               >
-                <ShoppingCart size={16} />
+                <ShoppingCart size={14} className="sm:w-4 sm:h-4" />
               </Button>
               <Button
                 variant="outline"
                 size="sm"
-                className="border-gold text-gold hover:bg-gold hover:text-accent-foreground transition-all duration-300"
+                className="flex-1 sm:flex-none border-gold text-gold hover:bg-gold hover:text-accent-foreground transition-all duration-300 text-xs sm:text-sm min-h-[36px]"
               >
                 View
               </Button>

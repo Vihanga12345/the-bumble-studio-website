@@ -9,7 +9,7 @@ import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
 import About from "./pages/About";
 import Checkout from "./pages/Checkout";
-import HowItsMade from "./pages/HowItsMade";
+import SeeYourOrder from "./pages/SeeYourOrder";
 import NotFound from "./pages/NotFound";
 // Import test email function for debugging
 import '@/lib/testEmail';
@@ -28,7 +28,8 @@ const App = () => (
             <Route path="/products" element={<Products />} />
             <Route path="/product/:id" element={<ProductDetail />} />
             <Route path="/about" element={<About />} />
-            <Route path="/how-its-made" element={<HowItsMade />} />
+            <Route path="/see-your-order" element={<SeeYourOrder />} />
+            <Route path="/how-its-made" element={<SeeYourOrder />} />
             <Route path="/checkout" element={<Checkout />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
