@@ -5,7 +5,7 @@ import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
-  publicDir: mode === "production" ? "public" : "..",
+  publicDir: "public",
   server: {
     host: "::",
     port: 5174,

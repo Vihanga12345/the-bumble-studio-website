@@ -5,6 +5,12 @@ interface CartItem {
   id: string;
   productId: string;
   variantId?: string | null;
+  selectedHideId?: string | null;
+  selectedHideName?: string;
+  selectedHideAnimalType?: string;
+  selectedHideFinishing?: string;
+  selectedHideLeatherGrain?: string | null;
+  selectedHideCostPerProduct?: number;
   name: string;
   price: number;
   image: string;

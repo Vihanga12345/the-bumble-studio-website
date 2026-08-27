@@ -1,18 +1,9 @@
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { getOrderByNumber } from "@/lib/orderService";
 import { supabase } from "@/integrations/supabase/client";
-import { Check, Image as ImageIcon } from "lucide-react";
-
-interface OrderImage {
-  id: string;
-  image_url: string;
-  image_order: number;
-}
+import { Search, CheckCircle2, Circle, ImageIcon, X } from "lucide-react";
 
 interface Milestone {
   id: string;
@@ -22,62 +13,47 @@ interface Milestone {
   completed_at: string | null;
 }
 
+interface OrderImage {
+  id: string;
+  image_url: string;
+  sort_order: number;
+}
+
 const SeeYourOrder = () => {
   const [orderNumber, setOrderNumber] = useState("");
   const [milestones, setMilestones] = useState<Milestone[]>([]);
   const [orderImages, setOrderImages] = useState<OrderImage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [searched, setSearched] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
-  const handleSearch = async (event: React.FormEvent) => {
-    event.preventDefault();
+  const handleSearch = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = orderNumber.trim();
+    if (!trimmed) { setError("Please enter your order number."); return; }
     setError("");
     setMilestones([]);
     setOrderImages([]);
-
-    const trimmed = orderNumber.trim();
-    if (!trimmed) {
-      setError("Please enter your order number.");
-      return;
-    }
-
+    setSearched(false);
     setIsLoading(true);
     try {
       const order = await getOrderByNumber(trimmed);
-      if (!order) {
-        setError("Order not found. Please check your order number.");
-        return;
+      if (!order) { setError("Order not found. Please check your order number."); setIsLoading(false); return; }
+
+      const [{ data: ms }, { data: imgs }] = await Promise.all([
+        supabase.from("order_milestones" as any).select("*").eq("order_id", order.id).order("milestone_order"),
+        supabase.from("order_images" as any).select("*").eq("order_id", order.id).order("sort_order", { ascending: true }).limit(8),
+      ]);
+
+      setMilestones((ms || []) as Milestone[]);
+      setOrderImages((imgs || []) as OrderImage[]);
+      setSearched(true);
+
+      if (!(ms || []).length && !(imgs || []).length) {
+        setError("No information available for this order yet. Check back later.");
       }
-
-      // Fetch milestones (checkboxes)
-      const { data: milestonesData, error: milestonesError } = await supabase
-        .from('order_milestones')
-        .select('*')
-        .eq('order_id', order.id)
-        .order('milestone_order');
-
-      if (milestonesError) throw milestonesError;
-
-      setMilestones(milestonesData || []);
-
-      // Fetch order images (up to 8 images for the entire order)
-      const { data: imagesData, error: imagesError } = await supabase
-        .from('order_images')
-        .select('*')
-        .eq('order_id', order.id)
-        .order('image_order')
-        .limit(8);
-
-      if (imagesError) throw imagesError;
-
-      setOrderImages(imagesData || []);
-      
-      if ((milestonesData || []).length === 0 && (imagesData || []).length === 0) {
-        setError("No information available for this order yet.");
-      }
-    } catch (searchError) {
-      console.error("Order search error:", searchError);
+    } catch {
       setError("Something went wrong. Please try again.");
     } finally {
       setIsLoading(false);
@@ -85,124 +61,121 @@ const SeeYourOrder = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div style={{ minHeight:"100vh", background:"var(--bs-deep)" }}>
       <Navbar />
+      <div style={{ paddingTop:"var(--bs-nav-h)" }}>
 
-      <div className="pt-20 sm:pt-24 md:pt-32 pb-12 sm:pb-16 md:pb-20">
-        <div className="container mx-auto px-4 sm:px-6">
-          <div className="text-center mb-8 sm:mb-10 md:mb-12">
-            <h1 className="font-playfair font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-foreground mb-3 sm:mb-4">
-              See Your Order
-            </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base">
-              Enter your order number to track the progress and see photos of your custom leather goods.
-            </p>
+        {/* Page */}
+        <div style={{
+          minHeight:"calc(100vh - var(--bs-nav-h))",
+          display:"flex", flexDirection:"column", alignItems:"center",
+          justifyContent:"center", padding:"80px 40px",
+          background:"radial-gradient(ellipse 60% 50% at 50% 40%,rgba(201,168,76,0.05) 0%,transparent 70%)",
+        }} className="order-page-inner">
+          <div className="bs-section-eyebrow" style={{ marginBottom:16 }}>Order Tracking</div>
+          <h1 style={{ fontFamily:'"Cormorant Garamond",serif', fontSize:"clamp(42px,6vw,80px)", fontWeight:300, color:"var(--bs-cream)", marginBottom:12, textAlign:"center" }}>
+            See Your Order
+          </h1>
+          <p style={{ fontSize:14, color:"var(--bs-cream-dim)", maxWidth:480, margin:"0 auto 48px", lineHeight:1.85, textAlign:"center", fontWeight:300 }}>
+            Enter your order number to track the crafting progress and see photos of your bespoke leather goods.
+          </p>
+
+          {/* Search Box */}
+          <div style={{
+            background:"var(--bs-card)", border:"1px solid var(--bs-border)",
+            borderRadius:20, padding:"48px 56px",
+            maxWidth:560, width:"100%",
+          }} className="order-box order-search-box">
+            <form onSubmit={handleSearch} className="order-search-form" style={{ display:"flex", gap:12 }}>
+              <input
+                className="bs-form-input"
+                value={orderNumber}
+                onChange={(e) => setOrderNumber(e.target.value)}
+                placeholder="Enter your order number"
+                style={{ flex:1 }}
+              />
+              <button type="submit" disabled={isLoading} className="bs-btn-primary" style={{ padding:"13px 22px", fontSize:12 }}>
+                {isLoading ? (
+                  <div style={{ width:16, height:16, border:"2px solid var(--bs-deep)", borderTopColor:"transparent", borderRadius:"50%", animation:"spin .8s linear infinite" }} />
+                ) : (
+                  <Search size={16} />
+                )}
+              </button>
+            </form>
+
+            {error && (
+              <div style={{ marginTop:20, padding:"14px 18px", background:"rgba(201,168,76,0.06)", border:"1px solid var(--bs-border)", borderRadius:12, fontSize:13, color:"var(--bs-cream-dim)", lineHeight:1.7 }}>
+                {error}
+              </div>
+            )}
           </div>
 
-          <form onSubmit={handleSearch} className="max-w-xl mx-auto mb-8 sm:mb-10">
-            <div className="flex flex-col sm:flex-row gap-3">
-              <Input
-                value={orderNumber}
-                onChange={(event) => setOrderNumber(event.target.value)}
-                placeholder="Enter your order number"
-                className="flex-1 text-sm sm:text-base"
-              />
-              <Button type="submit" disabled={isLoading} className="w-full sm:w-auto">
-                {isLoading ? "Searching..." : "Search"}
-              </Button>
-            </div>
-          </form>
+          {/* Results */}
+          {searched && (milestones.length > 0 || orderImages.length > 0) && (
+            <div style={{ maxWidth:760, width:"100%", marginTop:48, display:"flex", flexDirection:"column", gap:28 }}>
 
-          {error && (
-            <div className="text-center text-muted-foreground mb-8 sm:mb-10 p-4 sm:p-6 bg-muted/30 rounded-lg text-sm sm:text-base">
-              {error}
-            </div>
-          )}
-
-          {milestones.length > 0 && (
-            <div className="space-y-6 sm:space-y-8">
-              {/* Milestone Checklist */}
-              <div className="bg-card/50 rounded-lg p-4 sm:p-6 border border-stitching/30">
-                <h2 className="text-xl sm:text-2xl font-playfair font-semibold text-foreground mb-4 sm:mb-6">
-                  Crafting Progress
-                </h2>
-                <div className="space-y-3">
-                  {milestones.map((milestone) => (
-                    <div
-                      key={milestone.id}
-                      className="flex items-start gap-3 p-3 rounded-lg transition-all hover:bg-muted/30"
-                    >
-                      <div
-                        className={`flex-shrink-0 w-6 h-6 sm:w-7 sm:h-7 rounded border-2 flex items-center justify-center mt-0.5 ${
-                          milestone.is_completed
-                            ? 'bg-gold border-gold'
-                            : 'border-muted-foreground/30'
-                        }`}
-                      >
-                        {milestone.is_completed && (
-                          <Check className="h-4 w-4 sm:h-5 sm:w-5 text-accent-foreground font-bold" />
-                        )}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h3 className={`text-sm sm:text-base font-medium ${
-                          milestone.is_completed ? 'text-gold' : 'text-foreground'
-                        }`}>
-                          {milestone.milestone_name}
-                        </h3>
-                        {milestone.is_completed && milestone.completed_at && (
-                          <p className="text-xs text-muted-foreground mt-1">
-                            Completed on {new Date(milestone.completed_at).toLocaleDateString()}
-                          </p>
-                        )}
-                        {!milestone.is_completed && (
-                          <p className="text-xs text-muted-foreground mt-1">In progress...</p>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Order Images - 2x4 Grid */}
-              {orderImages.length > 0 && (
-                <div className="bg-card/50 rounded-lg p-4 sm:p-6 border border-stitching/30">
-                  <h2 className="text-xl sm:text-2xl font-playfair font-semibold text-foreground mb-4 sm:mb-6">
-                    Crafting Photos
+              {/* Milestones */}
+              {milestones.length > 0 && (
+                <div className="order-result-card" style={{ background:"var(--bs-card)", border:"1px solid var(--bs-border)", borderRadius:20, padding:"36px 40px" }}>
+                  <h2 style={{ fontFamily:'"Cormorant Garamond",serif', fontSize:28, fontWeight:500, color:"var(--bs-cream)", marginBottom:24 }}>
+                    Crafting Progress
                   </h2>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-                    {orderImages.map((image, index) => (
-                      <Dialog key={image.id}>
-                        <DialogTrigger asChild>
-                          <button
-                            className="relative group overflow-hidden rounded-lg border-2 border-stitching shadow-leather hover:shadow-gold-glow hover:border-gold transition-all cursor-pointer aspect-square"
-                            onClick={() => setSelectedImage(image.image_url)}
-                          >
-                            <img
-                              src={image.image_url}
-                              alt={`Crafting photo ${index + 1}`}
-                              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                              loading="lazy"
-                            />
-                            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
-                              <ImageIcon className="h-6 w-6 sm:h-8 sm:w-8 text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-lg" />
-                            </div>
-                          </button>
-                        </DialogTrigger>
-                        <DialogContent className="max-w-[95vw] sm:max-w-4xl w-full p-0">
-                          <img
-                            src={image.image_url}
-                            alt={`Crafting photo ${index + 1} - Full size`}
-                            className="w-full h-auto"
-                          />
-                        </DialogContent>
-                      </Dialog>
+                  <div style={{ display:"flex", flexDirection:"column", gap:4 }}>
+                    {milestones.map((m) => (
+                      <div key={m.id} className="bs-milestone">
+                        <div style={{ flexShrink:0, marginTop:2 }}>
+                          {m.is_completed ? (
+                            <CheckCircle2 size={20} style={{ color:"var(--bs-gold)" }} />
+                          ) : (
+                            <Circle size={20} style={{ color:"var(--bs-cream-dim)", opacity:.4 }} />
+                          )}
+                        </div>
+                        <div>
+                          <p style={{ fontSize:14, fontWeight:500, color: m.is_completed ? "var(--bs-gold)" : "var(--bs-cream)" }}>
+                            {m.milestone_name}
+                          </p>
+                          {m.is_completed && m.completed_at ? (
+                            <p style={{ fontSize:11, color:"var(--bs-cream-dim)", marginTop:2 }}>
+                              Completed {new Date(m.completed_at).toLocaleDateString("en-GB", { day:"numeric", month:"long", year:"numeric" })}
+                            </p>
+                          ) : !m.is_completed ? (
+                            <p style={{ fontSize:11, color:"var(--bs-cream-dim)", marginTop:2, opacity:.6 }}>In progress…</p>
+                          ) : null}
+                        </div>
+                      </div>
                     ))}
                   </div>
-                  {orderImages.length === 0 && (
-                    <p className="text-center text-muted-foreground text-sm py-4">
-                      No photos have been uploaded yet for this order.
-                    </p>
-                  )}
+                </div>
+              )}
+
+              {/* Photos */}
+              {orderImages.length > 0 && (
+                <div className="order-result-card" style={{ background:"var(--bs-card)", border:"1px solid var(--bs-border)", borderRadius:20, padding:"36px 40px" }}>
+                  <h2 style={{ fontFamily:'"Cormorant Garamond",serif', fontSize:28, fontWeight:500, color:"var(--bs-cream)", marginBottom:24 }}>
+                    Crafting Photos
+                  </h2>
+                  <div className="order-photos-grid" style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:12 }}>
+                    {orderImages.map((img, i) => (
+                      <button
+                        key={img.id}
+                        onClick={() => setSelectedImage(img.image_url)}
+                        style={{
+                          aspectRatio:"1/1", borderRadius:10, overflow:"hidden",
+                          border:"2px solid var(--bs-border)", padding:0, cursor:"pointer",
+                          transition:"all var(--bs-t)",
+                        }}
+                        onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor="var(--bs-gold)"; }}
+                        onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor="var(--bs-border)"; }}
+                      >
+                        <img
+                          src={img.image_url}
+                          alt={`Photo ${i + 1}`}
+                          style={{ width:"100%", height:"100%", objectFit:"cover" }}
+                          loading="lazy"
+                        />
+                      </button>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
@@ -211,6 +184,42 @@ const SeeYourOrder = () => {
       </div>
 
       <Footer />
+
+      {/* Lightbox */}
+      {selectedImage && (
+        <div
+          onClick={() => setSelectedImage(null)}
+          style={{
+            position:"fixed", inset:0, background:"rgba(0,0,0,0.92)",
+            zIndex:999, display:"flex", alignItems:"center", justifyContent:"center",
+            cursor:"pointer",
+          }}
+        >
+          <button
+            onClick={() => setSelectedImage(null)}
+            style={{
+              position:"absolute", top:24, right:24, background:"none", border:"none",
+              color:"white", cursor:"pointer",
+            }}
+          >
+            <X size={28} />
+          </button>
+          <img
+            src={selectedImage}
+            alt="Full size"
+            style={{ maxWidth:"90vw", maxHeight:"90vh", objectFit:"contain", borderRadius:8 }}
+          />
+        </div>
+      )}
+
+      <style>{`
+        @media (max-width:640px) {
+          .order-box { padding:28px 20px !important; }
+          .order-search-form { flex-direction:column !important; }
+          .order-search-form button { width:100% !important; justify-content:center !important; }
+          .order-page-inner { padding:48px 16px !important; }
+        }
+      `}</style>
     </div>
   );
 };

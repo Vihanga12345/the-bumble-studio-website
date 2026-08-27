@@ -245,7 +245,12 @@ export type Database = {
           status: string
           order_date: string
           total_amount: number
+          advance_payment_percentage: number | null
+          advance_payment_amount: number | null
+          remaining_balance: number | null
           payment_method: string
+          payment_slip_url: string | null
+          payment_slip_name: string | null
           notes: string | null
           created_at: string
           updated_at: string
@@ -266,7 +271,12 @@ export type Database = {
           status: string
           order_date?: string
           total_amount: number
+          advance_payment_percentage?: number | null
+          advance_payment_amount?: number | null
+          remaining_balance?: number | null
           payment_method: string
+          payment_slip_url?: string | null
+          payment_slip_name?: string | null
           notes?: string | null
           created_at?: string
           updated_at?: string
@@ -287,7 +297,12 @@ export type Database = {
           status?: string
           order_date?: string
           total_amount?: number
+          advance_payment_percentage?: number | null
+          advance_payment_amount?: number | null
+          remaining_balance?: number | null
           payment_method?: string
+          payment_slip_url?: string | null
+          payment_slip_name?: string | null
           notes?: string | null
           created_at?: string
           updated_at?: string
@@ -468,6 +483,15 @@ export interface Product {
   description: string;
   specs?: string[];
   specifications?: string[];
+  productFeatures?: {
+    dimensions?: string;
+    cardSlots?: string;
+    profile?: string;
+    material?: string;
+    stitching?: string;
+    hardware?: string;
+    aboutThisProduct?: string;
+  };
   inStock: boolean;
   stock: number;
   isOnSale: boolean;
@@ -484,6 +508,7 @@ export interface Product {
   sku?: string;
   unitOfMeasure?: string;
   variants?: ProductVariant[];
+  availableHides?: ProductHide[];
 }
 
 export interface ProductVariant {
@@ -493,5 +518,18 @@ export interface ProductVariant {
   stock: number;
   image: string;
   additional_images?: string[];
+}
+
+export interface ProductHide {
+  id: string;
+  hideName: string;
+  animalType: string;
+  finishing: string;
+  leatherGrain?: string | null;
+  country?: string | null;
+  notes?: string | null;
+  hideType?: string | null;
+  costPerProduct: number;
+  imageUrls?: string[];
 }
 

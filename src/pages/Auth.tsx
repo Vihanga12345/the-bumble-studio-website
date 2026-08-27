@@ -132,7 +132,7 @@ const Auth = () => {
       <div className="flex items-center justify-center px-6 py-12 bg-background">
         <div className="w-full max-w-md">
           <Link to="/" className="flex items-center gap-3 mb-8">
-            <div className="w-12 h-12 rounded bg-gradient-gold flex items-center justify-center shadow-emboss">
+            <div className="w-12 h-12 rounded bg-gradient-green flex items-center justify-center shadow-emboss">
               <span className="font-playfair font-bold text-accent-foreground text-2xl">H</span>
             </div>
             <span className="font-playfair font-semibold text-2xl text-foreground">
@@ -141,11 +141,11 @@ const Auth = () => {
           </Link>
 
           <Tabs defaultValue="login" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 bg-card border border-stitching mb-8">
-              <TabsTrigger value="login" className="data-[state=active]:bg-gradient-gold data-[state=active]:text-accent-foreground">
+            <TabsList className="grid w-full grid-cols-2 bg-card border border-bumble mb-8">
+              <TabsTrigger value="login" className="data-[state=active]:bg-gradient-green data-[state=active]:text-accent-foreground">
                 Login
               </TabsTrigger>
-              <TabsTrigger value="register" className="data-[state=active]:bg-gradient-gold data-[state=active]:text-accent-foreground">
+              <TabsTrigger value="register" className="data-[state=active]:bg-gradient-green data-[state=active]:text-accent-foreground">
                 Register
               </TabsTrigger>
             </TabsList>
@@ -168,7 +168,7 @@ const Auth = () => {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="bg-input border-stitching focus:border-gold focus:ring-gold"
+                    className="bg-input border-bumble focus:border-gold focus:ring-gold"
                     placeholder="your@email.com"
                     required
                     disabled={loading}
@@ -183,7 +183,7 @@ const Auth = () => {
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="bg-input border-stitching focus:border-gold focus:ring-gold"
+                    className="bg-input border-bumble focus:border-gold focus:ring-gold"
                     placeholder="••••••••"
                     required
                     disabled={loading}
@@ -192,7 +192,7 @@ const Auth = () => {
                 <Button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-gradient-gold text-accent-foreground hover:shadow-gold-glow font-playfair text-lg py-6 disabled:opacity-50"
+                  className="w-full bg-gradient-green text-accent-foreground hover:shadow-green-glow font-playfair text-lg py-6 disabled:opacity-50"
                 >
                   {loading ? "Signing In..." : "Sign In"}
                 </Button>
@@ -224,7 +224,7 @@ const Auth = () => {
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="bg-input border-stitching focus:border-gold focus:ring-gold"
+                    className="bg-input border-bumble focus:border-gold focus:ring-gold"
                     placeholder="John Doe"
                     required
                     disabled={loading}
@@ -239,7 +239,7 @@ const Auth = () => {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="bg-input border-stitching focus:border-gold focus:ring-gold"
+                    className="bg-input border-bumble focus:border-gold focus:ring-gold"
                     placeholder="your@email.com"
                     required
                     disabled={loading}
@@ -254,7 +254,7 @@ const Auth = () => {
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="bg-input border-stitching focus:border-gold focus:ring-gold"
+                    className="bg-input border-bumble focus:border-gold focus:ring-gold"
                     placeholder="••••••••"
                     required
                     minLength={6}
@@ -267,7 +267,7 @@ const Auth = () => {
                 <Button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-gradient-gold text-accent-foreground hover:shadow-gold-glow font-playfair text-lg py-6 disabled:opacity-50"
+                  className="w-full bg-gradient-green text-accent-foreground hover:shadow-green-glow font-playfair text-lg py-6 disabled:opacity-50"
                 >
                   {loading ? "Creating Account..." : "Create Account"}
                 </Button>

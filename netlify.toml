@@ -1,3 +1,6 @@
+# Netlify — public website (no login required for visitors)
+# After connect: set site name to "bumblestudio" → https://bumblestudio.netlify.app
+
 [build]
   command = "npm run build"
   publish = "dist"
@@ -9,7 +12,3 @@
 
 [build.environment]
   NODE_VERSION = "18"
-
-
-
-

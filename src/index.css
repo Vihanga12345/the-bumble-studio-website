@@ -2,76 +2,359 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    /* Premium Leather Brand - Dark Rustic Theme */
-    --background: 25 35% 8%;
-    --foreground: 38 60% 85%;
+    /* === Bumble Studio Design System — White & Dark Green === */
+    /* Light theme: warm white surfaces, deep forest-green text, brass accent */
+    --bs-deep:     #fbfaf6;   /* page background — warm white */
+    --bs-forest:   #f2f3ec;   /* secondary surface (inputs, hero gradient) */
+    --bs-mid:      #ecefe4;   /* tinted sections */
+    --bs-card:     #ffffff;   /* cards */
+    --bs-gold:     #9a7b2d;   /* deep brass — readable on white */
+    --bs-gold-lt:  #c9a84c;
+    --bs-gold-dim: #b6953f;
+    --bs-cream:    #17331f;   /* primary text — dark forest green */
+    --bs-cream-dim:#54685a;   /* secondary text — muted green-grey */
+    --bs-text:     #33473c;
+    --bs-border:   rgba(23,51,31,0.16);
+    /* Dark-green surfaces (footer, overlays) + text used on them */
+    --bs-ink:          #12291c;
+    --bs-on-dark:      #f3efe2;
+    --bs-on-dark-dim:  #adbfae;
+    --bs-border-dark:  rgba(243,239,226,0.16);
+    --bs-radius:   12px;
+    --bs-nav-h:    72px;
+    --bs-t:        0.45s cubic-bezier(0.25,0.46,0.45,0.94);
 
-    --card: 25 30% 12%;
-    --card-foreground: 38 60% 85%;
+    /* === Tailwind HSL tokens (used by Shadcn UI components) === */
+    --background:           48 33% 97%;
+    --foreground:           137 38% 15%;
+    --card:                 0 0% 100%;
+    --card-foreground:      137 38% 15%;
+    --popover:              0 0% 100%;
+    --popover-foreground:   137 38% 15%;
+    --primary:              137 38% 18%;
+    --primary-foreground:   48 33% 97%;
+    --secondary:            75 20% 94%;
+    --secondary-foreground: 137 38% 15%;
+    --muted:                75 20% 94%;
+    --muted-foreground:     140 11% 37%;
+    --accent:               43 55% 39%;
+    --accent-foreground:    0 0% 100%;
+    --destructive:          0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border:               137 20% 84%;
+    --input:                137 20% 88%;
+    --ring:                 137 38% 24%;
+    --radius:               0.75rem;
 
-    --popover: 25 35% 10%;
-    --popover-foreground: 38 60% 85%;
-
-    /* Deep mahogany primary */
-    --primary: 25 40% 15%;
-    --primary-foreground: 38 70% 88%;
-
-    /* Warm bronze secondary */
-    --secondary: 30 25% 20%;
-    --secondary-foreground: 38 70% 88%;
-
-    --muted: 25 20% 18%;
-    --muted-foreground: 38 30% 60%;
-
-    /* Gold accent */
-    --accent: 38 70% 50%;
-    --accent-foreground: 25 40% 10%;
-
-    --destructive: 0 70% 45%;
-    --destructive-foreground: 38 60% 95%;
-
-    --border: 25 25% 22%;
-    --input: 25 25% 18%;
-    --ring: 38 70% 50%;
-
-    --radius: 0.25rem;
-
-    /* Custom leather theme tokens */
-    --leather-dark: 25 35% 12%;
-    --leather-medium: 25 30% 20%;
-    --leather-light: 30 25% 28%;
-    --gold: 38 70% 50%;
-    --gold-muted: 38 50% 40%;
-    --bronze: 30 40% 35%;
-    --stitching: 38 20% 45%;
-    
-    /* Gradients */
-    --gradient-leather: linear-gradient(135deg, hsl(25 35% 12%) 0%, hsl(25 30% 18%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(38 70% 50%) 0%, hsl(38 60% 45%) 100%);
-    --gradient-hero: linear-gradient(to bottom, hsl(25 35% 8% / 0.4), hsl(25 35% 8% / 0.95));
-    
-    /* Shadows */
-    --shadow-leather: 0 4px 20px hsl(0 0% 0% / 0.5);
-    --shadow-gold-glow: 0 0 20px hsl(38 70% 50% / 0.3);
-    --shadow-emboss: inset 0 1px 2px hsl(0 0% 100% / 0.1), 0 2px 4px hsl(0 0% 0% / 0.3);
-    
-    /* Transitions */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* legacy tokens kept for any stray usage */
+    --gold:               43 55% 39%;
+    --gold-light:         42 62% 55%;
+    --gold-dark:          42 55% 30%;
+    --bumble-green:       137 38% 24%;
+    --bumble-green-light: 137 25% 40%;
+    --bumble-green-dark:  137 40% 13%;
+    --leather-dark:       137 38% 15%;
+    --leather:            137 20% 84%;
+    --leather-light:      75 20% 94%;
+    --cream-light:        0 0% 100%;
+    --cream:              137 38% 15%;
+    --cream-dark:         140 11% 37%;
+    --gradient-leather:   linear-gradient(135deg,#ffffff 0%,#f2f3ec 100%);
+    --gradient-green:     linear-gradient(135deg,var(--bs-gold-dim) 0%,var(--bs-gold) 100%);
+    --gradient-gold:      linear-gradient(135deg,var(--bs-gold) 0%,var(--bs-gold-lt) 100%);
+    --gradient-hero:      linear-gradient(to bottom,rgba(251,250,246,0.2),rgba(251,250,246,0.8));
+    --shadow-leather:     0 8px 28px rgba(23,51,31,0.10);
+    --shadow-gold-glow:   0 0 18px rgba(154,123,45,0.22);
+    --shadow-green-glow:  0 0 18px rgba(23,51,31,0.18);
+    --shadow-emboss:      inset 0 1px 2px rgba(255,255,255,0.6),0 2px 12px rgba(23,51,31,0.10);
+    --transition-smooth:  all 0.3s cubic-bezier(0.4,0,0.2,1);
   }
 }
 
+/* ===== Global Reset ===== */
 @layer base {
-  * {
-    @apply border-border;
+  *,*::before,*::after { @apply border-border; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
   }
 
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--bs-deep);
+    color: var(--bs-text);
+    font-family: "Jost", system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,h2,h3,h4,h5,h6 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+
+  img, video, canvas, svg { max-width: 100%; height: auto; }
+}
+
+/* ===== Animations ===== */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+@keyframes marquee {
+  from { transform:translateX(0); }
+  to   { transform:translateX(-50%); }
+}
+@keyframes scrollPulse {
+  0%,100% { opacity:.4; }
+  50%      { opacity:1; }
+}
+@keyframes spin {
+  to { transform:rotate(360deg); }
+}
+
+/* ===== Reveal animation ===== */
+/* Only hide when JS has initialized the observer (body has data-reveal-ready) */
+body[data-reveal-ready] .reveal {
+  opacity:0;
+  transform:translateY(32px);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.reveal.visible { opacity:1 !important; transform:translateY(0) !important; }
+.reveal-delay-1 { transition-delay:.15s; }
+.reveal-delay-2 { transition-delay:.3s; }
+.reveal-delay-3 { transition-delay:.45s; }
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:var(--bs-deep); }
+::-webkit-scrollbar-thumb { background:var(--bs-gold-dim); border-radius:3px; }
+
+/* ===== Page transition overlay ===== */
+.bs-page-transition {
+  position:fixed; inset:0; background:var(--bs-deep);
+  z-index:500; opacity:0; pointer-events:none;
+  transition:opacity .3s ease;
+}
+
+/* ===== Toast ===== */
+.bs-toast {
+  position:fixed; bottom:32px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:var(--bs-card); border:1px solid var(--bs-border);
+  color:var(--bs-cream); padding:14px 28px; border-radius:50px;
+  font-size:13px; font-family:"Jost",sans-serif;
+  opacity:0; transition:all .4s cubic-bezier(.25,.46,.45,.94); z-index:1000;
+  white-space:nowrap; max-width:calc(100vw - 40px);
+  box-shadow:0 8px 32px rgba(23,51,31,0.18);
+  pointer-events:none;
+}
+.bs-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ===== Nav ===== */
+.bs-nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  height:var(--bs-nav-h);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 32px;
+  background:rgba(18,41,28,0.94);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--bs-border-dark);
+  transition:background var(--bs-t);
+}
+.bs-nav.scrolled { background:rgba(18,41,28,0.99); }
+
+/* Desktop nav list — Tailwind md:flex handles display, we just set alignment */
+.bs-nav-links { align-items:center; }
+
+/* ===== Marquee ===== */
+.bs-marquee-wrap {
+  overflow:hidden;
+  border-top:1px solid var(--bs-border-dark);
+  border-bottom:1px solid var(--bs-border-dark);
+  padding:22px 0;
+  background:var(--bs-ink);
+}
+.bs-marquee-track {
+  display:flex;
+  animation:marquee 32s linear infinite;
+  white-space:nowrap;
+}
+.bs-marquee-item {
+  display:flex; align-items:center; gap:28px;
+  padding:0 48px;
+  font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--bs-on-dark-dim);
+}
+
+/* ===== Product Cards ===== */
+.bs-product-card {
+  background:var(--bs-card);
+  border:1px solid var(--bs-border);
+  border-radius:var(--bs-radius);
+  overflow:hidden;
+  transition:all var(--bs-t);
+  cursor:pointer;
+}
+.bs-product-card:hover {
+  transform:translateY(-7px);
+  border-color:rgba(154,123,45,0.45);
+  box-shadow:0 24px 60px rgba(23,51,31,0.14),0 0 50px rgba(154,123,45,0.06);
+}
+
+/* ===== Buttons ===== */
+.bs-btn-primary {
+  display:inline-flex; align-items:center; gap:10px;
+  background:linear-gradient(135deg,var(--bs-gold),var(--bs-gold-dim));
+  color:var(--bs-deep);
+  font-size:11px; font-weight:600;
+  letter-spacing:.15em; text-transform:uppercase;
+  padding:15px 34px; border-radius:50px;
+  border:none; cursor:pointer;
+  transition:all var(--bs-t);
+  box-shadow:0 8px 30px rgba(154,123,45,0.3);
+  font-family:"Jost",sans-serif;
+}
+.bs-btn-primary:hover { transform:translateY(-2px); box-shadow:0 12px 40px rgba(154,123,45,0.45); }
+.bs-btn-primary:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+
+.bs-btn-outline {
+  display:inline-flex; align-items:center; gap:10px;
+  border:1px solid var(--bs-border);
+  color:var(--bs-cream-dim);
+  font-size:11px; font-weight:500;
+  letter-spacing:.15em; text-transform:uppercase;
+  padding:15px 34px; border-radius:50px;
+  background:transparent; cursor:pointer;
+  transition:all var(--bs-t);
+  font-family:"Jost",sans-serif;
+}
+.bs-btn-outline:hover { border-color:var(--bs-gold); color:var(--bs-gold); background:rgba(154,123,45,0.06); }
+
+/* ===== Form elements ===== */
+.bs-form-input {
+  width:100%;
+  background:var(--bs-forest);
+  border:1px solid var(--bs-border);
+  border-radius:12px;
+  padding:13px 18px;
+  font-family:"Jost",sans-serif;
+  font-size:14px; color:var(--bs-cream);
+  outline:none;
+  transition:border-color var(--bs-t);
+}
+.bs-form-input:focus { border-color:var(--bs-gold); }
+.bs-form-input::placeholder { color:var(--bs-cream-dim); opacity:.5; }
+
+textarea.bs-form-input { resize:vertical; }
+
+.bs-form-label {
+  display:block;
+  font-size:10px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--bs-gold); margin-bottom:8px;
+}
+
+/* ===== Section common ===== */
+.bs-section { padding:100px 60px; max-width:1300px; margin:0 auto; }
+.bs-section-eyebrow {
+  font-size:10px; letter-spacing:.25em; text-transform:uppercase;
+  color:var(--bs-gold); margin-bottom:16px;
+  display:flex; align-items:center; justify-content:center; gap:16px;
+}
+.bs-section-eyebrow::before,
+.bs-section-eyebrow::after { content:""; width:32px; height:1px; background:var(--bs-gold-dim); }
+
+/* ===== Page hero ===== */
+.bs-page-hero {
+  background:linear-gradient(180deg,var(--bs-deep) 0%,var(--bs-forest) 100%);
+  padding:80px 60px 64px;
+  text-align:center;
+  border-bottom:1px solid var(--bs-border);
+}
+
+/* ===== Checkout card ===== */
+.bs-checkout-card {
+  background:var(--bs-card);
+  border:1px solid var(--bs-border);
+  border-radius:var(--bs-radius);
+  padding:40px;
+}
+
+/* ===== Review card ===== */
+.bs-review-card {
+  background:var(--bs-card);
+  border:1px solid var(--bs-border);
+  border-radius:var(--bs-radius);
+  padding:28px;
+  transition:all var(--bs-t);
+}
+.bs-review-card:hover { border-color:rgba(154,123,45,0.35); transform:translateY(-3px); }
+
+/* ===== Order milestone ===== */
+.bs-milestone {
+  display:flex; gap:16px; align-items:flex-start;
+  padding:14px 16px; border-radius:10px;
+  transition:background var(--bs-t);
+}
+.bs-milestone:hover { background:rgba(154,123,45,0.05); }
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .bs-nav { padding:0 20px; }
+  .bs-section { padding:60px 20px; }
+  .bs-page-hero { padding:60px 20px 48px; }
+  .bs-checkout-card { padding:24px; }
+
+  /* About page */
+  .about-tab-bar    { padding:0 16px !important; }
+  .about-story-outer{ padding:48px 20px 0 !important; gap:36px !important; }
+  .about-values-outer{ padding:0 20px 48px !important; }
+  .about-quote-outer { padding:60px 20px !important; }
+  .about-grid       { grid-template-columns:1fr !important; gap:32px !important; }
+
+  /* Home testimonial & craft */
+  .testimonial-section { padding:60px 20px !important; }
+  .craft-grid          { gap:36px !important; }
+
+  /* Product detail */
+  .product-detail-grid { grid-template-columns:1fr !important; gap:32px !important; }
+
+  /* Order tracking */
+  .order-photos-grid { grid-template-columns:repeat(2,1fr) !important; }
+  .order-result-card { padding:24px 18px !important; }
+  .order-search-box  { padding:28px 20px !important; }
+
+  /* Hero inner padding */
+  .hero-text-inner { padding:0 20px !important; }
+}
+
+@media (max-width: 480px) {
+  .bs-page-hero { padding:48px 16px 36px; }
+  .bs-section   { padding:48px 16px; }
+  .stats-grid   { grid-template-columns:repeat(2,1fr) !important; }
+  .about-story-outer { padding:36px 16px 0 !important; }
+  .about-values-outer{ padding:0 16px 36px !important; }
+  .about-quote-outer { padding:48px 16px !important; }
+  .testimonial-section { padding:48px 16px !important; }
+  .leather-content-wrap{ padding:36px 16px 48px !important; }
+  .products-page-wrap  { padding:0 16px 48px !important; }
+  .product-detail-wrap { padding:0 16px 48px !important; }
+  .reviews-layout      { padding:32px 16px 48px !important; }
+  .order-photos-grid   { grid-template-columns:repeat(2,1fr) !important; }
+  .bs-btn-primary, .bs-btn-outline { padding:13px 22px; font-size:10px; }
+}
+
+/* ===== reduce-motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {
+    animation-duration:0.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.01ms !important;
   }
 }
